@@ -473,6 +473,10 @@ AsyncChecker::~AsyncChecker()
 
 void AsyncChecker::Start()
 {
+    // Local fork: automatic update checks are disabled. Update manually from the fork.
+    LOG(Info, "Update checks are disabled in this build.");
+    return;
+
     // clang-format off
     _timer.Start(kInterval, [this] { Checker(); }, true);
     // clang-format on
